@@ -201,6 +201,12 @@ class NCBIAssembly(AppLogger):
             if accession in written_contigs:
                 self.debug('Accession ' + accession + ' already in the FASTA file, don\'t need to be downloaded')
                 continue
+            # A RefSeq FASTA (GCF assembly) names the sequence by its RefSeq accession: an identical ('=') GenBank
+            # sequence is the same one and must not be added a second time
+            if relationship == '=' and refseq_accession in written_contigs:
+                self.debug('Accession ' + accession + ' is in the FASTA file as ' + refseq_accession +
+                           ', don\'t need to be downloaded')
+                continue
             if not accession or accession == 'na':
                 self.warning('Accession {} found in report will not be downloaded'.format(accession))
                 continue

@@ -104,6 +104,21 @@ class TestNCBIAssembly(TestCommon):
             ['NW_017892567.1']
         )
 
+    def test_construct_fasta_from_report_skips_identical_sequence_present_under_refseq_accession(self):
+        with open(self.assembly_from_report.assembly_report_path, 'w') as open_file:
+            lines = ['\t'.join(l) for l in [self.assembly_report_header, self.assembly_report_line1]]
+            open_file.write('\n'.join(lines))
+        with open(self.assembly_from_report.assembly_fasta_path, 'w') as open_file:
+            open_file.write('>NW_017892567.1 scaffold_3134\nACGT\n')
+        self.assembly_from_report.download_contig_sequence_from_ncbi = Mock()
+
+        self.assembly_from_report.construct_fasta_from_report()
+        self.assembly_from_report.download_contig_sequence_from_ncbi.assert_not_called()
+        self.assertEqual(
+            NCBIAssembly.get_written_contigs(self.assembly_from_report.assembly_fasta_path),
+            ['NW_017892567.1']
+        )
+
     def test_download_or_construct(self):
         self.assertFalse(os.path.isfile(self.assembly.assembly_report_path))
         self.assertFalse(os.path.isfile(self.assembly.assembly_fasta_path))

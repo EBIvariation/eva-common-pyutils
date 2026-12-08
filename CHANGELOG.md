@@ -6,6 +6,7 @@ Changelog for ebi_eva_common_pyutils
 ---------------------
 
 - Fix log messages of nested loggers being emitted multiple times (once per managed ancestor)
+- NCBIAssembly does not add a GenBank sequence to a RefSeq (GCF) FASTA that already holds it under its RefSeq accession
 
 
 ## 1.0.1 (2026-09-21)
