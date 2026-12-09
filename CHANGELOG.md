@@ -2,7 +2,7 @@
 Changelog for ebi_eva_common_pyutils
 ===========================
 
-## 1.0.2 (unreleased)
+## 1.0.2 (2026-12-09)
 ---------------------
 
 - Fix log messages of nested loggers being emitted multiple times (once per managed ancestor)
