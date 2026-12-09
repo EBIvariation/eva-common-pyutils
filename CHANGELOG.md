@@ -2,6 +2,12 @@
 Changelog for ebi_eva_common_pyutils
 ===========================
 
+## 1.0.3 (unreleased)
+---------------------
+
+- Nothing changed yet.
+
+
 ## 1.0.2 (2026-12-09)
 ---------------------
 
